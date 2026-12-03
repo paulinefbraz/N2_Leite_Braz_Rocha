@@ -5,6 +5,8 @@
  
 > Todos os números deste README vêm da execução de `codigo/experimentos.ipynb` no Google Colab em 01/12/2026
 > (cópia executada em `codigo/experimentos.ipynb`; tabelas e figuras em `resultados/`).
+> A Célula 11, que só lê a marcação manual do `perguntas_avaliacao.csv` e conta as respostas fiéis, foi executada
+> de novo em 03/12/2026, depois da marcação; ela não chama nenhum modelo.
  
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/paulinefbraz/N2_Leite_Braz_Rocha/blob/main/codigo/experimentos.ipynb)
  
