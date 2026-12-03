@@ -30,6 +30,7 @@ simulamos o **atendimento de uma transportadora de encomendas fictícia**, usado
   agência, alteração de endereço, frete, extravio, avaria, devolução, comprovante e itens proibidos;
 * **motoristas**: rota do dia e ordem das paradas, rua bloqueada no caminho (o recálculo de rota da N1),
   registro da entrega, ocorrências no veículo e início e fim do turno.
+
 O assistente:
 1. **busca** os 3 documentos mais próximos da pergunta na FAQ (TF-IDF ou embeddings);
 2. passa a pergunta pela **guarda especialista** (rede semântica + regras), que decide entre `responder`,
@@ -88,6 +89,7 @@ ollama pull llama3.2:3b
 ```
 4. A Célula 11 mostra a marcação manual (fiel ou sem suporte) e a Célula 17 faz a demonstração: troque o texto de
    `PERGUNTA` e rode a célula.
+
 Para fazer uma pergunta ao assistente no Colab, crie uma célula nova com:
 ```python
 a.conversar(faq, indice_sistema, a.MODELO_PADRAO, LIMIAR)   # modo conversa; digite sair para encerrar
@@ -124,6 +126,7 @@ python codigo/assistente.py "Qual o prazo da minha encomenda?"
 ```
 3. Abra `codigo/experimentos.ipynb`, escolha o kernel `.venv` e clique em **Run All**.
    O modelo de embeddings é baixado automaticamente pelo `sentence-transformers` na primeira execução.
+
 O sistema **não quebra** com pergunta vazia (devolve `recusar` com uma mensagem) nem quando o modelo não responde
 (erro, modelo não instalado ou tempo esgotado: devolve `encaminhar_humano`). Veja a Célula 13 do notebook.
  
@@ -167,6 +170,7 @@ Pergunta: Qual o prazo de entrega para cidades do interior?
 * "mesmo que em parte" foi acrescentada porque, na primeira versão, os modelos respondiam "não encontrei" com o
   documento certo no prompt;
 * "Fonte: id do documento" permite conferir a resposta e é usada pela revisão do RBC.
+  
 Para as 3 perguntas sem documentos (Célula 12), o prompt é só: `Responda à pergunta em português, em poucas frases. Pergunta: ...`.
  
 ## 8. Guarda especialista
